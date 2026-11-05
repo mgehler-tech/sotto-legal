@@ -1,0 +1,49 @@
+:root {
+  --bg: #EBEBF0;
+  --surface: #FFFFFF;
+  --ink: #111114;
+  --muted: #636368;
+  --edge: #D6D6DC;
+  --accent: #5E5CE6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A0A0C;
+    --surface: #242428;
+    --ink: #F5F5F7;
+    --muted: #A1A1A7;
+    --edge: #34343A;
+    --accent: #8A88FF;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; text-decoration: none; color: inherit; }
+.brand img { width: 44px; height: 44px; border-radius: 11px; }
+.brand span { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 36px 0 8px; letter-spacing: -0.01em; }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+p, li { color: var(--ink); }
+.lead { color: var(--muted); margin-top: 0; }
+.small { color: var(--muted); font-size: 14px; }
+a { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--edge); border-radius: 16px; padding: 20px; margin: 16px 0; }
+.links a {
+  display: block; background: var(--surface); border: 1px solid var(--edge); border-radius: 14px;
+  padding: 16px 18px; margin: 10px 0; text-decoration: none; color: var(--ink); font-weight: 600;
+}
+.links a small { display: block; color: var(--muted); font-weight: 400; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--edge); }
+th { color: var(--muted); font-weight: 600; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); font-size: 14px; color: var(--muted); }
+footer a { margin-right: 16px; }
