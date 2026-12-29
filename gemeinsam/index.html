@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemeinsam weglegen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Alle legen das Handy zur selben Zeit weg.">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<div class="top"><a class="brand" href="../"><img src="../icon.png" alt=""><span>Sotto</span></a></div>
+<h1 id="title">Gemeinsam weglegen</h1>
+<p class="lead" id="lead">Öffne Sotto und leg dein Handy mit den anderen weg.</p>
+<nav class="links" id="open" hidden><a id="app" href="weniger://home">In Sotto öffnen<small id="until"></small></a></nav>
+<p id="new" hidden><small>Neu hier? Installiere Sotto und tippe dann hier auf „In Sotto öffnen“.</small></p>
+<nav class="links">
+<a href="https://apps.apple.com/app/id6830806096">App Store<small id="ios">Sotto für das iPhone</small></a>
+<a href="https://play.google.com/store/apps/details?id=de.weniger.weniger">Google Play<small id="play">Sotto für Android</small></a>
+</nav>
+<p><small id="note">Im Code steht nur die Uhrzeit. Diese Seite schickt nichts weiter.</small></p>
+</main>
+<script>
+// Die Zeit steht hinter der Raute (#u=Minuten seit 1970). Den Teil schickt der Browser nicht an den Server.
+(function () {
+  var de = (navigator.language || 'de').toLowerCase().indexOf('de') === 0;
+  var t = function (id, text) { document.getElementById(id).textContent = text; };
+  if (!de) {
+    document.documentElement.lang = 'en';
+    document.title = 'Put away together';
+    t('title', 'Put away together');
+    t('lead', 'Open Sotto and put your phone away with the others.');
+    t('note', 'The code only contains the time. This page sends nothing on.');
+    t('ios', 'Sotto for iPhone');
+    t('play', 'Sotto for Android');
+    document.getElementById('app').firstChild.textContent = 'Open in Sotto';
+    document.getElementById('new').firstChild.textContent = 'New here? Install Sotto, then tap “Open in Sotto” here.';
+  }
+  var m = /^#u=(\d{6,10})$/.exec(location.hash);
+  if (!m) return;
+  var end = new Date(Number(m[1]) * 60000), left = Math.round((end - Date.now()) / 60000);
+  var clock = end.toLocaleTimeString(de ? 'de' : 'en', { hour: 'numeric', minute: '2-digit' });
+  if (left < 1) {
+    t('lead', de ? 'Dieser Code gilt nicht mehr. Bitte um einen neuen.' : 'This code is no longer valid. Ask for a new one.');
+    return;
+  }
+  t('lead', de ? 'Bis ' + clock + ' sind die gesperrten Apps bei allen zu, die dabei sind.' : 'Until ' + clock + ', everyone’s locked apps stay closed.');
+  t('until', de ? 'Dann fragt Sotto noch einmal nach.' : 'Sotto asks you once more.');
+  document.getElementById('app').href = 'weniger://gemeinsam?u=' + m[1];
+  document.getElementById('open').hidden = false;
+  document.getElementById('new').hidden = false;
+})();
+</script>
+</body>
+</html>
